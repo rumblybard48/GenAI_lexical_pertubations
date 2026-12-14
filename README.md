@@ -69,12 +69,6 @@ Rewriting model vs simple rules (average % of characters needed, lower = stronge
 
 ## Deploying
 
-**Online demo (free, Streamlit Community Cloud).** `web/streamlit_app.py` is a lighter version of the demo: Toxic-BERT,
-word list and small classifier with rule-based changes and the fixed-rule cleaner. The trained ByT5 rewriter is not
-included (too large). Steps: sign in at https://share.streamlit.io with GitHub, choose "Create app", pick this
-repository, branch `main`, main file `web/streamlit_app.py`, and under advanced settings choose Python 3.12.
-
 Run it locally: `pip install streamlit` then `streamlit run web/streamlit_app.py`.
 
-**Full demo.** `python app.py` on a machine with the trained models. Setting `GRADIO_SHARE=True` first gives a temporary
-public link. A `Dockerfile` is included (not tested).
+Public link hosted using streamlit: https://genailexicalpertubations-jbpxplo4lidi3o39cbrrjm.streamlit.app/

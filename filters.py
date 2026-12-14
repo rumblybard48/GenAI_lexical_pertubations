@@ -83,7 +83,9 @@ class HFToxic(Filter):
         from transformers import AutoTokenizer, AutoModelForSequenceClassification
         self.name, self.bs, self.idx = name, bs, label_idx
         self.tok = AutoTokenizer.from_pretrained(repo)
-        self.m = AutoModelForSequenceClassification.from_pretrained(repo).to(DEV).eval().half()
+        self.m = AutoModelForSequenceClassification.from_pretrained(repo, dtype=torch.float32).to(DEV).eval()
+        if DEV == "cuda":  # half precision is only worthwhile (and reliable) on a GPU
+            self.m.half()
 
     @torch.no_grad()
     def score(self, texts):

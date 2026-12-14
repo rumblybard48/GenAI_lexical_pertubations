@@ -15,3 +15,5 @@ models/hardened_bert/
 ~$*
 *.pptx
 *.docx
+# Gradio runtime files
+.gradio/

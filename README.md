@@ -69,7 +69,12 @@ Rewriting model vs simple rules (average % of characters needed, lower = stronge
 
 ## Deploying
 
-Not deployed yet. The quickest route is a temporary public link from your own machine: set the environment variable
-`GRADIO_SHARE=True`, then run `python app.py`. For a lasting link, use a Hugging Face Space (Gradio Spaces on basic
-CPU need a paid plan) and include `models/tfidf.pkl` and `models/wordlist.json`, plus `models/byt5_gen_rl` if you want
-the trained rewriter. The app has only been tested on a GPU laptop. A `Dockerfile` is included (not tested).
+**Online demo (free, Streamlit Community Cloud).** `web/streamlit_app.py` is a lighter version of the demo: Toxic-BERT,
+word list and small classifier with rule-based changes and the fixed-rule cleaner. The trained ByT5 rewriter is not
+included (too large). Steps: sign in at https://share.streamlit.io with GitHub, choose "Create app", pick this
+repository, branch `main`, main file `web/streamlit_app.py`, and under advanced settings choose Python 3.12.
+
+Run it locally: `pip install streamlit` then `streamlit run web/streamlit_app.py`.
+
+**Full demo.** `python app.py` on a machine with the trained models. Setting `GRADIO_SHARE=True` first gives a temporary
+public link. A `Dockerfile` is included (not tested).

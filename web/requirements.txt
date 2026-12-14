@@ -1,0 +1,8 @@
+# For Streamlit Community Cloud (Linux, Python 3.12). CPU build of torch keeps the download small.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
+torch ; sys_platform != "linux"
+transformers==5.27.0
+scikit-learn==1.9.1
+numpy
+rapidfuzz
+streamlit

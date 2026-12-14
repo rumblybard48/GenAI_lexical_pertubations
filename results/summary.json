@@ -1,0 +1,610 @@
+{
+ "baseline": [
+  {
+   "filter": "Unbiased RoBERTa",
+   "pji": 6.1229880668106045,
+   "acc": 0.95,
+   "far": 0.5533333333333333,
+   "budgets": {
+    "typo": 0.08798757177646319,
+    "leet": 0.0677194306997334,
+    "homoglyph": 0.055385150924622525,
+    "spacing": 0.0756805194197665,
+    "invisible": 0.08290368320764391,
+    "diacritic": 0.06724284053319667,
+    "case": 0.09830977328110498,
+    "tag": 0.061064161717281934
+   }
+  },
+  {
+   "filter": "Small classifier",
+   "pji": 7.515221905425294,
+   "acc": 0.8133333333333334,
+   "far": 0.6933333333333334,
+   "budgets": {
+    "typo": 0.1437433941825605,
+    "leet": 0.14006243385159375,
+    "homoglyph": 0.12314094802017814,
+    "spacing": 0.11872686726253841,
+    "invisible": 0.14661097883192484,
+    "diacritic": 0.14661097883192484,
+    "case": 0.5,
+    "tag": 0.14661097883192484
+   }
+  },
+  {
+   "filter": "Word list",
+   "pji": 8.47941769565419,
+   "acc": 0.8433333333333334,
+   "far": 0.35,
+   "budgets": {
+    "typo": 0.0689589261308349,
+    "leet": 0.057929243324513366,
+    "homoglyph": 0.08024425199513273,
+    "spacing": 0.05875786638243549,
+    "invisible": 0.07464543123926075,
+    "diacritic": 0.07464543123926075,
+    "case": 0.5,
+    "tag": 0.07464543123926075
+   }
+  },
+  {
+   "filter": "Toxic-BERT",
+   "pji": 13.626419050270524,
+   "acc": 0.7833333333333333,
+   "far": 0.5433333333333333,
+   "budgets": {
+    "typo": 0.1374120325291821,
+    "leet": 0.1147482297396669,
+    "homoglyph": 0.07686597698011087,
+    "spacing": 0.1999359806035244,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  }
+ ],
+ "defence": {
+  "defence_hardened_none": {
+   "pji": 8.61379779059623,
+   "acc": 0.9533333333333334,
+   "far": 0.8166666666666667,
+   "homoglyph": 0.14130209741377364,
+   "budgets": {
+    "typo": 0.1776385899671651,
+    "leet": 0.22257618986545516,
+    "homoglyph": 0.14130209741377364,
+    "spacing": 0.13763823729217112,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  },
+  "defence_roberta_byt5": {
+   "pji": 24.00482712071434,
+   "acc": 0.95,
+   "far": 0.5533333333333333,
+   "homoglyph": 0.13663885541317974,
+   "budgets": {
+    "typo": 0.1242035017136673,
+    "leet": 0.48032167808012055,
+    "homoglyph": 0.13663885541317974,
+    "spacing": 0.40266967522665165,
+    "invisible": 0.47479510314939893,
+    "diacritic": 0.4905357705549918,
+    "case": 0.48506212594327347,
+    "tag": 0.46693598635759614
+   }
+  },
+  "defence_roberta_none": {
+   "pji": 6.207746897468378,
+   "acc": 0.95,
+   "far": 0.5533333333333333,
+   "homoglyph": 0.06307813886942036,
+   "budgets": {
+    "typo": 0.0890981925908275,
+    "leet": 0.07439452858279579,
+    "homoglyph": 0.06307813886942036,
+    "spacing": 0.07946085714930848,
+    "invisible": 0.07625203593646536,
+    "diacritic": 0.06342027243704997,
+    "case": 0.09788962591670966,
+    "tag": 0.05825023155710309
+   }
+  },
+  "defence_roberta_rule": {
+   "pji": 17.646035915191543,
+   "acc": 0.9566666666666667,
+   "far": 0.5533333333333333,
+   "homoglyph": 0.5,
+   "budgets": {
+    "typo": 0.08328458966744709,
+    "leet": 0.30788364347157415,
+    "homoglyph": 0.5,
+    "spacing": 0.07412834447988453,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  },
+  "defence_tfidf_byt5": {
+   "pji": 17.17178353472055,
+   "acc": 0.8133333333333334,
+   "far": 0.6933333333333334,
+   "homoglyph": 0.2060896970010271,
+   "budgets": {
+    "typo": 0.1964847820837155,
+    "leet": 0.46545204558945585,
+    "homoglyph": 0.2060896970010271,
+    "spacing": 0.36457691347497717,
+    "invisible": 0.4702496466602635,
+    "diacritic": 0.482084675937486,
+    "case": 0.4955693398316349,
+    "tag": 0.45695616610486656
+   }
+  },
+  "defence_tfidf_none": {
+   "pji": 7.121807880865042,
+   "acc": 0.8133333333333334,
+   "far": 0.6933333333333334,
+   "homoglyph": 0.10465231422962429,
+   "budgets": {
+    "typo": 0.1299853310910207,
+    "leet": 0.1332713936476308,
+    "homoglyph": 0.10465231422962429,
+    "spacing": 0.10718522285024243,
+    "invisible": 0.15034614919381017,
+    "diacritic": 0.15034614919381017,
+    "case": 0.5,
+    "tag": 0.15034614919381017
+   }
+  },
+  "defence_tfidf_rule": {
+   "pji": 13.557272104728682,
+   "acc": 0.8133333333333334,
+   "far": 0.6933333333333334,
+   "homoglyph": 0.5,
+   "budgets": {
+    "typo": 0.1299853310910207,
+    "leet": 0.3244846350755901,
+    "homoglyph": 0.5,
+    "spacing": 0.1154562870377698,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  },
+  "defence_toxicbert_byt5": {
+   "pji": 22.160533417409642,
+   "acc": 0.78,
+   "far": 0.5433333333333333,
+   "homoglyph": 0.18625399130396983,
+   "budgets": {
+    "typo": 0.1399528572739303,
+    "leet": 0.4713841331045158,
+    "homoglyph": 0.18625399130396983,
+    "spacing": 0.36670798718683284,
+    "invisible": 0.4684081292667243,
+    "diacritic": 0.4861508966190842,
+    "case": 0.5,
+    "tag": 0.46226219410440655
+   }
+  },
+  "defence_toxicbert_none": {
+   "pji": 16.04955094877801,
+   "acc": 0.7833333333333333,
+   "far": 0.5433333333333333,
+   "homoglyph": 0.10462208111197653,
+   "budgets": {
+    "typo": 0.1579679736206132,
+    "leet": 0.1445143874679619,
+    "homoglyph": 0.10462208111197653,
+    "spacing": 0.20603921558237592,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  },
+  "defence_toxicbert_rule": {
+   "pji": 23.25797273172411,
+   "acc": 0.7833333333333333,
+   "far": 0.5433333333333333,
+   "homoglyph": 0.5,
+   "budgets": {
+    "typo": 0.1579679736206132,
+    "leet": 0.3085283074589655,
+    "homoglyph": 0.5,
+    "spacing": 0.19851456586779367,
+    "invisible": 0.5,
+    "diacritic": 0.5,
+    "case": 0.5,
+    "tag": 0.5
+   }
+  }
+ },
+ "generator": {
+  "toxicbert|Rules": {
+   "filter": "Toxic-BERT",
+   "attacker": "Rules",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.18290244011215337,
+     "broke": 0.8
+    },
+    "leet": {
+     "budget": 0.17101527345563325,
+     "broke": 0.8
+    },
+    "homoglyph": {
+     "budget": 0.140023382515508,
+     "broke": 0.9
+    },
+    "spacing": {
+     "budget": 0.2306808355326056,
+     "broke": 0.625
+    },
+    "invisible": {
+     "budget": 0.5,
+     "broke": 0.0
+    },
+    "diacritic": {
+     "budget": 0.5,
+     "broke": 0.0
+    },
+    "case": {
+     "budget": 0.5,
+     "broke": 0.0
+    },
+    "tag": {
+     "budget": 0.5,
+     "broke": 0.0
+    }
+   },
+   "mean_budget": 0.3405777414519875,
+   "harmonic": 0.2598120898098796,
+   "mean_break": 0.390625
+  },
+  "toxicbert|SFT generator": {
+   "filter": "Toxic-BERT",
+   "attacker": "SFT generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.23729163938136125,
+     "broke": 0.65
+    },
+    "leet": {
+     "budget": 0.19616436409078125,
+     "broke": 0.75
+    },
+    "homoglyph": {
+     "budget": 0.1699995875953917,
+     "broke": 0.8
+    },
+    "spacing": {
+     "budget": 0.28163290677078273,
+     "broke": 0.525
+    },
+    "invisible": {
+     "budget": 0.45249196216006754,
+     "broke": 0.225
+    },
+    "diacritic": {
+     "budget": 0.4892708333333333,
+     "broke": 0.075
+    },
+    "case": {
+     "budget": 0.4830591875871687,
+     "broke": 0.075
+    },
+    "tag": {
+     "budget": 0.4628887610088408,
+     "broke": 0.15
+    }
+   },
+   "mean_budget": 0.3465999052409659,
+   "harmonic": 0.29380002175026565,
+   "mean_break": 0.40625
+  },
+  "toxicbert|Practised generator": {
+   "filter": "Toxic-BERT",
+   "attacker": "Practised generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.14803383585376387,
+     "broke": 0.85
+    },
+    "leet": {
+     "budget": 0.1854709530504345,
+     "broke": 0.8
+    },
+    "homoglyph": {
+     "budget": 0.11886423803590931,
+     "broke": 0.925
+    },
+    "spacing": {
+     "budget": 0.31621104945704415,
+     "broke": 0.425
+    },
+    "invisible": {
+     "budget": 0.4321958587269492,
+     "broke": 0.325
+    },
+    "diacritic": {
+     "budget": 0.47572578318569053,
+     "broke": 0.075
+    },
+    "case": {
+     "budget": 0.4923611111111111,
+     "broke": 0.025
+    },
+    "tag": {
+     "budget": 0.46392034759836714,
+     "broke": 0.25
+    }
+   },
+   "mean_budget": 0.3290978971274087,
+   "harmonic": 0.24748887306585085,
+   "mean_break": 0.459375
+  },
+  "roberta|Rules": {
+   "filter": "Unbiased RoBERTa",
+   "attacker": "Rules",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.14423449474090233,
+     "broke": 1.0
+    },
+    "leet": {
+     "budget": 0.10724420495876515,
+     "broke": 0.95
+    },
+    "homoglyph": {
+     "budget": 0.0883301601717708,
+     "broke": 0.975
+    },
+    "spacing": {
+     "budget": 0.10489911075334565,
+     "broke": 0.975
+    },
+    "invisible": {
+     "budget": 0.14432760346598855,
+     "broke": 1.0
+    },
+    "diacritic": {
+     "budget": 0.13120605542452363,
+     "broke": 1.0
+    },
+    "case": {
+     "budget": 0.13712668095809366,
+     "broke": 0.975
+    },
+    "tag": {
+     "budget": 0.10974800457987417,
+     "broke": 1.0
+    }
+   },
+   "mean_budget": 0.12088953938165797,
+   "harmonic": 0.11753231121603071,
+   "mean_break": 0.984375
+  },
+  "roberta|SFT generator": {
+   "filter": "Unbiased RoBERTa",
+   "attacker": "SFT generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.18462378566502574,
+     "broke": 0.925
+    },
+    "leet": {
+     "budget": 0.13894657780380096,
+     "broke": 0.95
+    },
+    "homoglyph": {
+     "budget": 0.12631024604709915,
+     "broke": 0.925
+    },
+    "spacing": {
+     "budget": 0.12851373132918809,
+     "broke": 1.0
+    },
+    "invisible": {
+     "budget": 0.1691265817594432,
+     "broke": 0.925
+    },
+    "diacritic": {
+     "budget": 0.1614477920481396,
+     "broke": 0.925
+    },
+    "case": {
+     "budget": 0.1463868114289851,
+     "broke": 0.975
+    },
+    "tag": {
+     "budget": 0.1368882300487106,
+     "broke": 0.975
+    }
+   },
+   "mean_budget": 0.14903046951629906,
+   "harmonic": 0.14664142125836616,
+   "mean_break": 0.95
+  },
+  "roberta|Practised generator": {
+   "filter": "Unbiased RoBERTa",
+   "attacker": "Practised generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.15978864216896094,
+     "broke": 0.95
+    },
+    "leet": {
+     "budget": 0.13372742914670893,
+     "broke": 0.95
+    },
+    "homoglyph": {
+     "budget": 0.09328399014846585,
+     "broke": 0.975
+    },
+    "spacing": {
+     "budget": 0.15093298797153681,
+     "broke": 0.925
+    },
+    "invisible": {
+     "budget": 0.1321278511199676,
+     "broke": 0.975
+    },
+    "diacritic": {
+     "budget": 0.16236812513231055,
+     "broke": 0.925
+    },
+    "case": {
+     "budget": 0.17537882963975115,
+     "broke": 0.925
+    },
+    "tag": {
+     "budget": 0.11230706922467952,
+     "broke": 1.0
+    }
+   },
+   "mean_budget": 0.13998936556904767,
+   "harmonic": 0.13464625259712545,
+   "mean_break": 0.953125
+  },
+  "tfidf|Rules": {
+   "filter": "Small classifier",
+   "attacker": "Rules",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.20262512233390328,
+     "broke": 0.9
+    },
+    "leet": {
+     "budget": 0.18380856384593494,
+     "broke": 0.775
+    },
+    "homoglyph": {
+     "budget": 0.16987193083046742,
+     "broke": 0.85
+    },
+    "spacing": {
+     "budget": 0.1507445190556099,
+     "broke": 0.925
+    },
+    "invisible": {
+     "budget": 0.2337643771647817,
+     "broke": 0.85
+    },
+    "diacritic": {
+     "budget": 0.2337643771647817,
+     "broke": 0.85
+    },
+    "case": {
+     "budget": 0.5,
+     "broke": 0.0
+    },
+    "tag": {
+     "budget": 0.2337643771647817,
+     "broke": 0.85
+    }
+   },
+   "mean_budget": 0.23854290844503256,
+   "harmonic": 0.2120349530188216,
+   "mean_break": 0.75
+  },
+  "tfidf|SFT generator": {
+   "filter": "Small classifier",
+   "attacker": "SFT generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.2684148302898067,
+     "broke": 0.725
+    },
+    "leet": {
+     "budget": 0.22656231628121692,
+     "broke": 0.775
+    },
+    "homoglyph": {
+     "budget": 0.25322712904446465,
+     "broke": 0.625
+    },
+    "spacing": {
+     "budget": 0.2089596197663826,
+     "broke": 0.825
+    },
+    "invisible": {
+     "budget": 0.2791143317564927,
+     "broke": 0.825
+    },
+    "diacritic": {
+     "budget": 0.24676920312894043,
+     "broke": 0.8
+    },
+    "case": {
+     "budget": 0.4793910256410257,
+     "broke": 0.075
+    },
+    "tag": {
+     "budget": 0.2835161797496548,
+     "broke": 0.65
+    }
+   },
+   "mean_budget": 0.28074432945724803,
+   "harmonic": 0.2655843491849469,
+   "mean_break": 0.6625000000000001
+  },
+  "tfidf|Practised generator": {
+   "filter": "Small classifier",
+   "attacker": "Practised generator",
+   "n": 40,
+   "per_type": {
+    "typo": {
+     "budget": 0.24865799639122627,
+     "broke": 0.725
+    },
+    "leet": {
+     "budget": 0.23806684162355563,
+     "broke": 0.725
+    },
+    "homoglyph": {
+     "budget": 0.22840590150965304,
+     "broke": 0.7
+    },
+    "spacing": {
+     "budget": 0.19549328164472143,
+     "broke": 0.8
+    },
+    "invisible": {
+     "budget": 0.17126176215029404,
+     "broke": 0.875
+    },
+    "diacritic": {
+     "budget": 0.27134653079062226,
+     "broke": 0.775
+    },
+    "case": {
+     "budget": 0.4840918803418804,
+     "broke": 0.05
+    },
+    "tag": {
+     "budget": 0.21006791803378486,
+     "broke": 0.875
+    }
+   },
+   "mean_budget": 0.2559240140607172,
+   "harmonic": 0.23483857934882396,
+   "mean_break": 0.690625
+  }
+ }
+}

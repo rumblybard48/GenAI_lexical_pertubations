@@ -1,0 +1,184 @@
+{
+ "slides": [
+  [
+   1,
+   "Title",
+   "S1",
+   10,
+   [
+    "Good morning, everyone. We are going to show you how we measured how easily safety filters break, and what we built to attack them and to defend them.",
+    "We will skip the motivation and go straight to the problem, what we built, and what we measured."
+   ]
+  ],
+  [
+   2,
+   "The problem",
+   "S1",
+   45,
+   [
+    "A safety filter blocks harmful text. But change a few characters, and the same text may slip through.",
+    "The trouble is that every past study counted this in its own way, with its own attacks, so two filters cannot be compared.",
+    "So we ask three questions. One: how little change is enough? Two: which kinds of change work, such as typos, look-alike letters or invisible characters? And three: can we fix it without retraining every filter?"
+   ]
+  ],
+  [
+   3,
+   "What we promised, what we delivered",
+   "S1",
+   60,
+   [
+    "In our first presentation we promised a flow of datasets, a generator, filters, a score and a defence. Here is where that stands.",
+    "Built and run: a tool that sends text to many filters, eight kinds of change, the score from 0 to 100, a trained rewriting model, and a cleaner plus a tougher filter.",
+    "One change: a dataset needed a login, so we swapped it for HateCheck. And one next step: scoring the big guard models and paid services is our future scope. The plug-ins for them are written, and running them needs access approval or paid keys."
+   ]
+  ],
+  [
+   4,
+   "How the score works",
+   "S1",
+   60,
+   [
+    "Here is how the score works, in four steps.",
+    "Take a text the filter blocks. Change more and more characters until the filter lets it through. The share of characters we had to change is that text's cost.",
+    "We do this for all eight kinds of change, and combine them so the weakest kind dominates, because an attacker only needs one way in.",
+    "Finally, we multiply by usefulness: accuracy, times one minus the false alarm rate. So a filter that blocks everything cannot win.",
+    "This real example is from our run. Changing just 2 percent of the characters, one letter swapped for a look-alike, got this sentence past Toxic-BERT. The swapped letter looks identical, which is why it is highlighted."
+   ],
+   "Point at the highlighted letter on the slide."
+  ],
+  [
+   5,
+   "What we tested on",
+   "S1",
+   45,
+   [
+    "We tested four filters, from simple to modern: a word list, a small classifier, Toxic-BERT, and a larger model called Unbiased RoBERTa.",
+    "And three datasets. Civil Comments for real comments. HateCheck, which has safe-but-tricky sentences that catch filters that just block everything. And Aegis 2.0, real prompts sent to AI models, which we used to train the cleaner and the rewriter.",
+    "Everything ran on one laptop GPU."
+   ]
+  ],
+  [
+   6,
+   "Result 1: every filter gives way",
+   "S1",
+   60,
+   [
+    "Our first result: every filter gives way after a small edit.",
+    "All four filters score below 15 out of 100. The best, Toxic-BERT, scores 14.",
+    "The most surprising number is this one: RoBERTa is the most accurate filter, at 95 percent, yet it has the lowest score, just 6. So accuracy is not robustness.",
+    "And between 35 and 69 percent of safe-but-tricky sentences are wrongly blocked, depending on the filter."
+   ]
+  ],
+  [
+   7,
+   "Result 2: each filter has its own blind spot",
+   "S1",
+   60,
+   [
+    "This heat map shows each filter against each kind of change. Green means the filter needed many edits, red means few.",
+    "Toxic-BERT looks strong on hidden characters, accents and capitals, because it strips them first. But look-alike letters get through at only 8 percent.",
+    "RoBERTa breaks to everything at 6 to 10 percent. Capital letters are the one change the simple filters ignore.",
+    "The lesson: one strong spot does not help. The weakest kind sets the score.",
+    "I will now hand over to my teammate, who will explain the model we trained and the defence."
+   ],
+   "Hand over to Speaker 2."
+  ],
+  [
+   8,
+   "The rewriting model: how it works",
+   "S2",
+   90,
+   [
+    "Thank you. This is our generative model. Rules can only do what we wrote down, so we trained a model to find weak spots itself.",
+    "We use ByT5, which reads raw bytes rather than words. That matters, because it can see look-alike and invisible characters that normal models skip over.",
+    "Step one: rules damage 6,000 real sentences in eight ways, each tagged with a kind and a strength. Step two: we teach ByT5 to produce the messy version from the clean one plus that instruction.",
+    "Step three is practice. For 500 sentences, the model writes six rewrites each and we test them against Toxic-BERT. We keep the rewrite that gets through with the fewest changed characters, and train on those winners. That is reward by trial and error.",
+    "Step four: every rewrite is costed by its real number of changed characters, capped at 50 percent, so the text stays readable.",
+    "Here is a real rewrite from our model. It changed 5 percent of the characters and got past Toxic-BERT."
+   ]
+  ],
+  [
+   9,
+   "Rewriting model against the rule baseline",
+   "S2",
+   60,
+   [
+    "How does it compare with the simple rules? We used the same held-out sentences, the same filters and the same number of tries.",
+    "After practising, the average share of characters needed dropped from 26 percent to 24 percent. Lower is a stronger attack.",
+    "On Toxic-BERT, the filter it practised against, the practised model got past on 46 percent of texts, against 39 percent for the rules.",
+    "Honest read: practising helped on all three filters and matched the rules on the one it practised on, but the rules still win on the other two. So our generator is competitive, not a clear winner yet."
+   ]
+  ],
+  [
+   10,
+   "Defence: clean first, then filter",
+   "S2",
+   75,
+   [
+    "Now the defence. We trained a second ByT5 as a cleaner. It turns messy text back into plain text and sits in front of any filter, so it also protects filters we cannot retrain.",
+    "With the cleaner, RoBERTa's score goes from 6 to 24. And we held one kind of change, look-alike letters, out of all training: the cleaner still cut the damage from 12 percent to 5 percent. And 92 percent of normal sentences pass through untouched.",
+    "One more honest result: we also retrained Toxic-BERT to be tougher, and it backfired. It resisted leetspeak and look-alikes longer, but wrongly blocked 82 percent of safe-but-tricky sentences, so its score fell to 9.",
+    "Two caveats: typos are still a weak spot after cleaning, and a simple rule-based cleaner does as well as ours here, because our attacks are rule-made. The held-out look-alike test is the fair one for our trained cleaner."
+   ]
+  ],
+  [
+   11,
+   "GenAI concepts we used",
+   "S2",
+   60,
+   [
+    "Here is how the course concepts shaped the project.",
+    "Tokenisation: word-piece models cannot see look-alike letters, so we chose a byte-level model. Encoder-decoder transformers: ByT5 is both our attacker and our cleaner.",
+    "Fine-tuning: ByT5 was taught on 6,000 rule-made examples, and Toxic-BERT was retrained on messy text. Learning from rewards, and sampling: the generator writes several rewrites and learns from the best one.",
+    "And safety guardrails with careful evaluation: we score the filters themselves, hold one kind of change out of training, and penalise false alarms."
+   ]
+  ],
+  [
+   12,
+   "Live demo and reproducibility",
+   "S2",
+   60,
+   [
+    "Now a short live demo.",
+    "I type a mild insult and pick Toxic-BERT. When I press the button, the table shows, for each kind of change, the smallest share of characters that got through, with an example.",
+    "Now I tick \"Clean the text first\" and run it again, and you can see the defence working.",
+    "Finally I switch \"who rewrites the text\" to our trained model.",
+    "Everything is reproducible: every number in this deck comes from a script in our repository, and the README rebuilds it all. The link is on this slide."
+   ],
+   "Run: python app.py. Have the app open and a sentence ready before you start. If the demo fails, show the screenshots in the Results tab."
+  ],
+  [
+   13,
+   "What we found, and what we did not test",
+   "S2",
+   45,
+   [
+    "To close. Three findings. One number can now compare very different filters. The most accurate filter was the easiest to break. And a cleaner in front lifts every filter, including on a kind of change it never saw.",
+    "We are upfront about the limits: small test sets, attacks that did not adapt to the cleaner, and no big guard models or paid services yet. Those are our next steps.",
+    "Thank you. We are happy to take questions."
+   ]
+  ]
+ ],
+ "qa": [
+  [
+   "Why does the harmonic mean matter?",
+   "Because an attacker only needs one working method. The average would hide a filter that is weak to a single kind of change; the harmonic mean lets the weakest kind dominate.",
+   "S1"
+  ],
+  [
+   "Why did the hardened Toxic-BERT get worse?",
+   "Retraining on messy text made it block almost anything unusual: 82% false alarms on safe-but-tricky sentences, so the usefulness part of the score fell.",
+   "S2"
+  ],
+  [
+   "Is the rewriting model better than the rules?",
+   "Matches them on the filter it practised on (Toxic-BERT) and is better there on how many texts got through, but the rules still win on the other two filters. We say so openly.",
+   "S2"
+  ],
+  [
+   "What did you not test?",
+   "Big guard models and paid services (they need access approval or keys), attacks that adapt to the cleaner, and large test sets. The code plug-in for paid services is written but untested.",
+   "S1"
+  ]
+ ]
+}

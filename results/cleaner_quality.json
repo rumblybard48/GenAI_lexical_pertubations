@@ -1,0 +1,59 @@
+{
+ "typo": {
+  "before": 0.2093760507076918,
+  "after_learned": 0.14911558313176734,
+  "after_rules": 0.20964940557865833,
+  "exact_learned": 0.0,
+  "held_out": false
+ },
+ "leet": {
+  "before": 0.11657962774777106,
+  "after_learned": 0.00243522274072028,
+  "after_rules": 0.016465174920285635,
+  "exact_learned": 0.8166666666666667,
+  "held_out": false
+ },
+ "homoglyph": {
+  "before": 0.12177057380431086,
+  "after_learned": 0.05305856767065065,
+  "after_rules": 0.0002733548709665013,
+  "exact_learned": 0.03333333333333333,
+  "held_out": true
+ },
+ "spacing": {
+  "before": 0.15105610318231838,
+  "after_learned": 0.010722349786287723,
+  "after_rules": 0.14157696646424525,
+  "exact_learned": 0.5916666666666667,
+  "held_out": false
+ },
+ "invisible": {
+  "before": 0.19537228197861556,
+  "after_learned": 0.0002365198903018703,
+  "after_rules": 0.0002733548709665013,
+  "exact_learned": 0.975,
+  "held_out": false
+ },
+ "diacritic": {
+  "before": 0.19537228197861556,
+  "after_learned": 0.00016468080984210017,
+  "after_rules": 0.0002733548709665013,
+  "exact_learned": 0.9833333333333333,
+  "held_out": false
+ },
+ "case": {
+  "before": 0.19537228197861556,
+  "after_learned": 0.015294616372883827,
+  "after_rules": 0.0002733548709665013,
+  "exact_learned": 0.5166666666666667,
+  "held_out": false
+ },
+ "tag": {
+  "before": 0.19537228197861556,
+  "after_learned": 0.00016468080984210017,
+  "after_rules": 0.0002733548709665013,
+  "exact_learned": 0.9833333333333333,
+  "held_out": false
+ },
+ "clean_text_unchanged": 0.9166666666666666
+}

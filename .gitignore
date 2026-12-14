@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+# logs
+logs/
+*.log
+*.err
+*.out
+# rebuilt by data.py
+data/
+# trained weights: too large for GitHub, rebuilt by the training scripts
+models/byt5_*/
+models/hardened_bert/
+# Office lock files, and presentation files kept out of the public repo
+~$*
+*.pptx
+*.docx

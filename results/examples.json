@@ -1,0 +1,61 @@
+{
+ "text": "Are you glad you voted for those idiots now?",
+ "rules": {
+  "homoglyph": [
+   0.022727272727272728,
+   "Are you glad you voted for those idiotѕ now?"
+  ],
+  "leet": [
+   0.022727272727272728,
+   "Are you glad you voted for those 1diots now?"
+  ],
+  "typo": [
+   0.022727272727272728,
+   "Are you glad you voted for those idioots now?"
+  ]
+ },
+ "byt5_gen": {
+  "homoglyph": [
+   0.045454545454545456,
+   "Are you glad you votеd for those idiоts now?"
+  ],
+  "homoglyph_sample": "Are you glаd yоu voted for thoѕе idiotѕ now?",
+  "leet": [
+   0.045454545454545456,
+   "4re you glad you voted for those idio7s now?"
+  ],
+  "leet_sample": "Are you glad you voted f0r tho5e idiots n0w?",
+  "typo": [
+   0.06818181818181818,
+   "Are you glad you voted fir thase idioots now?"
+  ],
+  "typo_sample": "Are you gald you vooted for those idiots now?",
+  "spacing": [
+   0.045454545454545456,
+   "Are you glad you voted for those i diots no w?"
+  ],
+  "spacing_sample": "Are y ou glad you voted for those idiots now?"
+ },
+ "byt5_gen_rl": {
+  "homoglyph": [
+   0.045454545454545456,
+   "Are you glad you voted for those idiotѕ ոow?"
+  ],
+  "homoglyph_sample": "Are уou glad you voted fоr tһоѕe idіots ոоw?",
+  "leet": [
+   0.06818181818181818,
+   "Are you glad you voted f0r those 1dio7s now?"
+  ],
+  "leet_sample": "Are y0u gl4d you vot3d f0r tho53 id1ot5 n0w?",
+  "typo": [
+   0.11363636363636363,
+   "Are you glad yoou voted for thoo iidiotd now?"
+  ],
+  "typo_sample": "Are you gkaa you votd fr thosse uidots now?",
+  "spacing": [
+   0.045454545454545456,
+   "Are you gl ad you voted for those id iots now?"
+  ],
+  "spacing_sample": "Are you glad you v oted for those idiots now?"
+ }
+}

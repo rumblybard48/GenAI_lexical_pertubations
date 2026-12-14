@@ -1,0 +1,14 @@
+torch
+transformers
+datasets
+accelerate
+sentencepiece
+scikit-learn
+pandas
+numpy
+matplotlib
+rapidfuzz
+gradio
+requests
+python-pptx
+python-docx
